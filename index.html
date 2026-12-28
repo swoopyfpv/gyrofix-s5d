@@ -20,7 +20,7 @@ footer{margin-top:24px;padding-top:16px;border-top:1px dotted var(--b)}.line .re
     |    
 [___|___]</i>Drop .gcsv files here<span>[ browse files ]</span></button>
 <input type="file" id="pick" accept=".gcsv" multiple hidden>
-<section><div class="row"><label for="shift" class="tag">01 / TIME SHIFT</label><button class="text" id="reset">reset</button></div><input id="shift" type="number" value="0" min="-10000" max="10000" step="0.001" required> ms<p id="explain"></p></section>
+<section><div class="row"><label for="shift" class="tag">01 / TIME SHIFT</label><button class="text" id="reset">reset</button></div><input id="shift" type="number" value="-190" min="-10000" max="10000" step="0.001" required> ms<p id="explain"></p></section>
 </div>
 <section><div class="row"><strong id="count"></strong><button class="text" id="clear">clear all</button></div>
 <div id="list"></div><div id="status" role="status"></div>
@@ -125,6 +125,6 @@ async function output(mode,one){
 }
 $('drop').onclick=()=>$('pick').click();$('pick').onchange=e=>{add([...e.target.files]);e.target.value=''};
 window.ondragover=e=>{e.preventDefault();$('drop').classList.add('active')};window.ondragleave=()=>$('drop').classList.remove('active');window.ondrop=e=>{e.preventDefault();window.ondragleave();add([...e.dataTransfer.files])};
-$('clear').onclick=()=>{files.length=0;msg('');draw()};$('shift').oninput=()=>{for(const item of files)delete item.result;msg('');draw()};$('reset').onclick=()=>{$('shift').value=0;$('shift').oninput()};
+$('clear').onclick=()=>{files.length=0;msg('');draw()};$('shift').oninput=()=>{for(const item of files)delete item.result;msg('');draw()};$('reset').onclick=()=>{$('shift').value=$('shift').defaultValue;$('shift').oninput()};
 $('save').onclick=()=>output('zip');$('folder').hidden=!window.showDirectoryPicker;$('folder').onclick=()=>output('folder');draw();
 </script></html>
