@@ -4,9 +4,9 @@
 <title>GyroFix • GCSV timestamp editor</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0b0e0c;color:#e3e9df;font:14px/1.55 "SFMono-Regular",Consolas,"Liberation Mono",monospace;--g:#b6ff62;--m:#9eac9f;--b:#3c493f;color-scheme:dark}main{max-width:958px;padding:27px 28px;margin:auto}header,.row,.actions,.line{display:flex;align-items:center;justify-content:space-between;gap:14px}header{font-size:12px;color:var(--m);border-bottom:1px solid var(--b);padding-bottom:13px;letter-spacing:1px}b,.tag,header span,h1{margin:32px 0 15px}pre{font:700 clamp(6px,2.4vw,20px)/.87 "Liberation Mono",monospace;letter-spacing:-.055em;margin:0;color:var(--g);text-shadow:0 0 14px #b6ff621e}p{margin:6px 0 0;color:var(--m)}.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;margin:26px 0 22px}.grid section{padding:14px 18px;border:1px solid var(--b);background:#101511;font-size:13px}.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:1px dashed #7da656;background:#131b11;font-size:16px;color:var(--g);font-weight:bold}.drop span{font-size:13px;color:var(--m);font-weight:400}.drop i{font-style:normal;white-space:pre;font-size:16px;line-height:1.1;margin-bottom:8px}button,input{font:inherit;border:0;border-radius:0;color:inherit;background:transparent}button{padding:9px 14px;cursor:pointer;border:1px solid var(--b)}button:enabled:hover,.drop.active{background:#253720;color:var(--g);border-color:var(--g)}:focus-visible{outline:2px solid var(--g);outline-offset:3px}button:disabled{opacity:.42;cursor:default}.primary{background:var(--g);color:#101509;font-weight:bold;border-color:var(--g)}.text{border:0;padding:4px;color:var(--m);font-size:13px}.text:before{content:'[ '}.text:after{content:' ]'}#shift{background:#090c09;border-bottom:1px solid #87aa62;color:var(--g);font-size:28px;width:144px;margin:10px 0 4px;padding:1px 8px}#shift:invalid{color:salmon}.line{padding:12px 0;border-bottom:1px dotted var(--b)}.line>div{flex:1;min-width:0;overflow-wrap:anywhere}.line small{display:block;color:var(--m);font-size:12px}.line button{padding:5px 9px}#list{border-top:1px solid var(--b);margin:7px 0 16px}#empty{padding:20px 0;border-bottom:1px dotted var(--b);margin:0}.actions{justify-content:flex-end;flex-wrap:wrap;margin-top:12px}#status{overflow-wrap:anywhere;color:var(--g)}.error,#status.error,.line small.error{color:#ff997b}footer{font-size:12px;color:var(--m)}summary{cursor:pointer;margin-top:8px}#count{font-weight:400;color:var(--g)}@media(max-width:680px){main{padding:18px 15px}.grid{grid-template-columns:1fr;gap:12px}.drop{min-height:155px}header{letter-spacing:0;font-size:11px}.actions{gap:8px}.actions button{flex:1;font-size:13px;padding:10px 5px}.line{gap:6px}.line button{padding:5px}pre{font-size:2.55vw}}
-footer{margin-top:24px;padding-top:16px;border-top:1px dotted var(--b)}.line .ready{color:var(--g);border-color:var(--g)}.line button:first-of-type{min-width:72px}</style>
+footer{margin-top:24px;padding-top:16px;border-top:1px dotted var(--b)}.line .ready{color:var(--g);border-color:var(--g)}.line button:first-of-type{min-width:72px}select{font:12px monospace;background:#101511;color:var(--g);border:1px solid var(--b);padding:6px;max-width:100%;margin-top:5px}.quick{display:flex;flex-wrap:wrap;gap:6px}.quick button{padding:5px 8px;font-size:12px}.quick button.active{border-color:var(--g);color:var(--g)}#videoCount{font-size:12px;margin:12px 0;color:var(--m);overflow-wrap:anywhere}#videoCount:empty{display:none}.line small.error{color:salmon}.line{flex-wrap:wrap}.line>div{min-width:145px}.drop{padding:22px 10px}.grid section{min-width:0}</style>
 <main>
-<header><div>~/GYROFIX &nbsp; / &nbsp; v1.2</div><span>[ LOCAL ONLY ]</span></header>
+<header><div>~/GYROFIX &nbsp; / &nbsp; v1.3</div><span>[ LOCAL ONLY ]</span></header>
 <h1 aria-label="GyroFix"><pre aria-hidden="true"> #####   ##   ##  ######    #####   #######  ######   ##   ##
 ##   ##  ##   ##  ##   ##  ##   ##  ##         ##      ## ## 
 ##        ## ##   ##   ##  ##   ##  ##         ##       ###  
@@ -18,14 +18,14 @@ footer{margin-top:24px;padding-top:16px;border-top:1px dotted var(--b)}.line .re
 <div class="grid">
 <button class="drop" id="drop"><i aria-hidden="true">    ^    
     |    
-[___|___]</i>Drop .gcsv files here<span>[ browse files ]</span></button>
-<input type="file" id="pick" accept=".gcsv" multiple hidden>
-<section><div class="row"><label for="shift" class="tag">01 / TIME SHIFT</label><button class="text" id="reset">reset</button></div><input id="shift" type="number" value="-190" min="-10000" max="10000" step="0.001" required> ms<p id="explain"></p></section>
+[___|___]</i>Drop GCSV + MOV files<span>Match originals by filename</span><span>[ browse files ]</span></button>
+<input type="file" id="pick" accept=".gcsv,.mov,.mp4" multiple hidden>
+<section><div class="row"><label for="shift" class="tag">01 / DEFAULT SHIFT</label><button class="text" id="reset">reset</button></div><input id="shift" type="number" value="-190" min="-10000" max="10000" step="0.001" required> ms<div class="quick" id="presets"></div><p id="explain"></p></section>
 </div>
 <section><div class="row"><strong id="count"></strong><button class="text" id="clear">clear all</button></div>
-<div id="list"></div><div id="status" role="status"></div>
+<div id="videoCount"></div><div id="list"></div><div id="status" role="status"></div>
 <div class="actions"><button id="folder" hidden>save to folder</button><button id="save" class="primary">download ZIP ↓</button></div></section>
-<footer><b>In Gyroflow</b> load the corrected file with a 0 ms offset. Leave auto sync off for the first check. Use a separate output folder to avoid filename changes.<details><summary>What changes in the file?</summary><p>The tool applies the same shift to each selected file. It removes samples that would fall before zero and preserves the original sensor values, orientation, header and timestamp scale. It does not measure sync from video or correct gyro bias. Always start with original logs. Processing a corrected file again applies the shift twice.</p><p>ZIP keeps exact filenames. Individual downloads may get a number added by your browser if the name already exists. Folder export skips existing files. Duplicate names in a batch must be exported separately.</p></details></footer>
+<footer><b>In Gyroflow</b> load the corrected file with a 0 ms offset. Leave auto sync off for the first check. Use a separate output folder to avoid filename changes.<details><summary>What changes in the file?</summary><p>Matching original videos set the shift for each log using resolution and frame rate. Only metadata is read. Presets are estimates for Open Gate recordings. Converted videos may report a different mode. Check each row before export. Without a matching video the default applies. It removes samples that would fall before zero and preserves the original sensor values, orientation, header and timestamp scale. It does not measure sync from video or correct gyro bias. Always start with original logs. Processing a corrected file again applies the shift twice.</p><p>ZIP keeps exact filenames. Individual downloads may get a number added by your browser if the name already exists. Folder export skips existing files. Duplicate names in a batch must be exported separately.</p></details></footer>
 </main>
 <script>
 'use strict';
@@ -54,23 +54,101 @@ function parse(text,ms){
  lines.length=k+1+n;
  return {text:lines.join(nl)+(text.endsWith('\n')?nl:''),n,removed,seconds:((prev+ticks-first)*scale).toFixed(2)}
 }
+const modes=[
+ {label:'6K 25p',w:5952,h:3968,fps:25,ms:-190},
+ {label:'3K 25p',w:2880,h:1920,fps:25,ms:-149},
+ {label:'3K 50p',w:2880,h:1920,fps:50,ms:-88}
+];
+const movies=new Map(),stem=f=>f.name.replace(/\.[^.]+$/,'').toLowerCase();
+async function readMode(file){
+ // Read only box headers and video track metadata, skipping the media payload.
+ let budget=4096;
+ const read=async(pos,n,end)=>{
+  if(pos+n>end||pos<0||--budget<0)throw Error('Invalid MOV metadata');
+  const bytes=await file.slice(pos,pos+n).arrayBuffer();
+  if(bytes.byteLength!==n)throw Error('Incomplete file');
+  return new DataView(bytes)
+ };
+ const tag=(v,i)=>String.fromCharCode(...new Uint8Array(v.buffer,i,4));
+ async function* boxes([pos,end]){
+  while(pos+8<=end){
+   const b=await read(pos,8,end),type=tag(b,4);
+   let size=b.getUint32(0),head=8;
+   if(size===1){size=Number((await read(pos+8,8,end)).getBigUint64(0));head=16}
+   else if(!size)size=end-pos;
+   if(size<head||size>end-pos)throw Error('Invalid MOV box');
+   yield [type,[pos+head,pos+size]];pos+=size
+  }
+ }
+ async function find(parent,type){
+  for await(const [key,box] of boxes(parent))if(type===key)return box;
+  throw Error('Missing '+type)
+ }
+ const peek=([start,end],n)=>read(start,n,end);
+ const moov=await find([0,file.size],'moov');
+ for await(const [type,track] of boxes(moov)){
+  if(type!=='trak')continue;
+  const mdia=await find(track,'mdia');
+  if(tag(await peek(await find(mdia,'hdlr'),12),8)!=='vide')continue;
+  const mdhd=await peek(await find(mdia,'mdhd'),24);
+  const scale=mdhd.getUint32(mdhd.getUint8(0)===1?20:12);
+  const table=await find(await find(mdia,'minf'),'stbl');
+  const entry=await peek(await find(table,'stsd'),44);
+  const w=entry.getUint16(40),h=entry.getUint16(42);
+  const timing=await peek(await find(table,'stts'),16);
+  if(timing.getUint32(4)!==1||!timing.getUint32(8)||!timing.getUint32(12)||!scale)throw Error('Variable or unknown frame rate');
+  const fps=scale/timing.getUint32(12);
+  const mode=modes.find(m=>m.w===w&&m.h===h&&Math.abs(m.fps-fps)<.001);
+  return {mode,label:w+'×'+h+' · '+Number(fps.toFixed(3))+'p'}
+ }
+ throw Error('No video track')
+}
+function settings(item){
+ const movie=movies.get(stem(item.file));
+ const key=item.choice||'auto';
+ if(key==='auto'&&movie){
+  if(!movie.mode)throw Error(movie.label+' · choose a preset manually');
+  return {ms:movie.mode.ms,label:'MOV · '+movie.label}
+ }
+ if(key!=='auto'&&key!=='custom'){
+  const mode=modes[Number(key)];return {ms:mode.ms,label:'Manual · '+mode.label}
+ }
+ if(!$('shift').checkValidity())throw Error('Invalid shift');
+ return {ms:Number($('shift').value),label:key==='auto'?'No video · default':'Manual · time shift'}
+}
+function selector(item){
+ const el=document.createElement('select');el.setAttribute('aria-label','Mode for '+item.file.name);
+ el.add(new Option(movies.has(stem(item.file))?'Auto · video':'Default','auto'));
+ modes.forEach((m,i)=>el.add(new Option(m.label+' / '+m.ms+' ms',String(i))));
+ el.add(new Option('Use time shift','custom'));el.value=item.choice||'auto';el.disabled=busy;
+ el.onchange=()=>{item.choice=el.value;delete item.result;msg('');draw()};
+ return el
+}
+
+for(const mode of modes){
+ const btn=document.createElement('button');btn.textContent=mode.label;btn.title=mode.ms+' ms';
+ btn.onclick=()=>{$('shift').value=mode.ms;$('shift').oninput()};$('presets').append(btn)
+}
 function draw(){
  const valid=$('shift').checkValidity(),ms=Number($('shift').value);
- $('explain').textContent=!valid?'Enter a valid shift within 10 seconds.':ms<0?'Move gyro data earlier. Remove samples before zero.':ms>0?'Move gyro data later. Leave a gap at the start.':'Keep the original timing.';
+ $('explain').textContent=!valid?'Enter a valid shift within 10 seconds.':ms<0?'Used for logs without a matching video. Check each shift before export.':ms>0?'Move gyro data later. Leave a gap at the start.':'Keep the original timing.';
+ for(const [i,btn] of [...$('presets').children].entries()){btn.classList.toggle('active',valid&&ms===modes[i].ms);btn.disabled=busy}
+ const unmatched=[...movies.keys()].filter(k=>!files.some(item=>stem(item.file)===k));
+ $('videoCount').textContent=movies.size?movies.size+' video(s) · '+(movies.size-unmatched.length)+' matched'+(unmatched.length?' · Waiting for logs: '+unmatched.join(', '):''):'';
  const list=$('list');list.replaceChildren();let ok=0;
  $('count').textContent='02 / FILE QUEUE  ['+String(files.length).padStart(2,'0')+']';
  if(!files.length){const p=document.createElement('p');p.id='empty';p.textContent='> Waiting for .gcsv files...';list.append(p)}
  for(const item of files){
  const row=document.createElement('div'),info=document.createElement('div'),name=document.createElement('b'),sub=document.createElement('small'),save=document.createElement('button'),remove=document.createElement('button');
- row.className='line';name.textContent=item.file.name;info.append(name,sub);row.append(info,save,remove);list.append(row);
+ row.className='line';name.textContent=item.file.name;info.append(name,sub,selector(item));row.append(info,save,remove);list.append(row);
  save.textContent=item.result?'save':'run';save.classList.toggle('ready',!!item.result);remove.textContent='×';remove.className='text';remove.setAttribute('aria-label','Remove '+item.file.name);remove.disabled=busy;
  remove.onclick=()=>{files.splice(files.indexOf(item),1);msg('');draw()};
  item.good=false;
- try{if(item.error)throw Error(item.error);if(!valid)throw Error('Invalid shift');
+ try{if(item.error)throw Error(item.error);const {ms,label}=settings(item);item.ms=ms;
  const ticks=Math.round(ms/(1000*item.scale));if(Math.abs(ticks*1000*item.scale-ms)>.000001)throw Error('Shift is finer than the timestamp scale');
  let lo=0,hi=item.times.length;while(lo<hi){const mid=(lo+hi)>>1;if(item.times[mid]+ticks<0)lo=mid+1;else hi=mid}
  if(lo===item.times.length)throw Error('No samples left. Check the shift.');
- sub.textContent=((item.times.at(-1)-item.times[lo])*item.scale).toFixed(2)+' s  •  '+(item.times.length-lo).toLocaleString()+' samples  •  '+lo+' removed';
+ sub.textContent=label+' · '+ms+' ms · '+((item.times.at(-1)-item.times[lo])*item.scale).toFixed(2)+' s  •  '+(item.times.length-lo).toLocaleString()+' samples  •  '+lo+' removed';
  item.good=true;ok++
  }catch(e){sub.textContent=e.message;sub.className='error'}
  save.disabled=!item.good||busy;save.onclick=()=>output(item.result?'one':'run',item);
@@ -81,7 +159,14 @@ function draw(){
 async function add(batch){
  if(busy||!batch.length)return;busy=true;draw();let skipped=[];
  try{for(const file of batch){
- if(files.some(x=>x.file.name.toLowerCase()===file.name.toLowerCase())){skipped.push(file.name);continue}
+ if(/\.(mov|mp4)$/i.test(file.name)){
+ const key=stem(file);msg('Reading metadata from '+file.name);
+ if(movies.has(key))movies.set(key,{label:'Duplicate videos'});
+ else try{movies.set(key,await readMode(file))}catch(e){movies.set(key,{label:'Cannot identify video mode'})}
+ for(const item of files)if(stem(item.file)===key)delete item.result;
+ continue
+}
+if(files.some(x=>x.file.name.toLowerCase()===file.name.toLowerCase())){skipped.push(file.name);continue}
  const item={file};files.push(item);msg('Reading '+file.name);
  try{if(!/\.gcsv$/i.test(file.name)||/[\\/:]/.test(file.name))throw Error('Select a .gcsv log with a valid filename');
  const text=await file.text();parse(text,0);
@@ -111,7 +196,7 @@ async function output(mode,one){
  const dir=mode==='folder'?await window.showDirectoryPicker({mode:'readwrite'}):null,zip=archive();
  for(const item of one?[one]:files){
  const name=item.file.name;msg('Processing '+name);
- const b=item.result||enc.encode(parse(await item.file.text(),Number($('shift').value)).text);
+ const b=item.result||enc.encode(parse(await item.file.text(),item.ms).text);
  if(mode==='run'){item.result=b;msg('> Ready to save '+name);return}
  if(dir){
  try{await dir.getFileHandle(name);skipped.push(name);continue}catch(e){if(e.name!=='NotFoundError')throw e}
@@ -125,6 +210,7 @@ async function output(mode,one){
 }
 $('drop').onclick=()=>$('pick').click();$('pick').onchange=e=>{add([...e.target.files]);e.target.value=''};
 window.ondragover=e=>{e.preventDefault();$('drop').classList.add('active')};window.ondragleave=()=>$('drop').classList.remove('active');window.ondrop=e=>{e.preventDefault();window.ondragleave();add([...e.dataTransfer.files])};
-$('clear').onclick=()=>{files.length=0;msg('');draw()};$('shift').oninput=()=>{for(const item of files)delete item.result;msg('');draw()};$('reset').onclick=()=>{$('shift').value=$('shift').defaultValue;$('shift').oninput()};
+$('clear').onclick=()=>{files.length=0;movies.clear();msg('');draw()};$('shift').oninput=()=>{for(const item of files)delete item.result;msg('');draw()};$('reset').onclick=()=>{$('shift').value=$('shift').defaultValue;$('shift').oninput()};
 $('save').onclick=()=>output('zip');$('folder').hidden=!window.showDirectoryPicker;$('folder').onclick=()=>output('folder');draw();
 </script></html>
+
