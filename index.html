@@ -4,9 +4,9 @@
 <title>GyroFix • GCSV timestamp editor</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0b0e0c;color:#e3e9df;font:14px/1.55 "SFMono-Regular",Consolas,"Liberation Mono",monospace;--g:#b6ff62;--m:#9eac9f;--b:#3c493f;color-scheme:dark}main{max-width:958px;padding:27px 28px;margin:auto}header,.row,.actions,.line{display:flex;align-items:center;justify-content:space-between;gap:14px}header{font-size:12px;color:var(--m);border-bottom:1px solid var(--b);padding-bottom:13px;letter-spacing:1px}b,.tag,header span,h1{margin:32px 0 15px}pre{font:700 clamp(6px,2.4vw,20px)/.87 "Liberation Mono",monospace;letter-spacing:-.055em;margin:0;color:var(--g);text-shadow:0 0 14px #b6ff621e}p{margin:6px 0 0;color:var(--m)}.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;margin:26px 0 22px}.grid section{padding:14px 18px;border:1px solid var(--b);background:#101511;font-size:13px}.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:1px dashed #7da656;background:#131b11;font-size:16px;color:var(--g);font-weight:bold}.drop span{font-size:13px;color:var(--m);font-weight:400}.drop i{font-style:normal;white-space:pre;font-size:16px;line-height:1.1;margin-bottom:8px}button,input{font:inherit;border:0;border-radius:0;color:inherit;background:transparent}button{padding:9px 14px;cursor:pointer;border:1px solid var(--b)}button:enabled:hover,.drop.active{background:#253720;color:var(--g);border-color:var(--g)}:focus-visible{outline:2px solid var(--g);outline-offset:3px}button:disabled{opacity:.42;cursor:default}.primary{background:var(--g);color:#101509;font-weight:bold;border-color:var(--g)}.text{border:0;padding:4px;color:var(--m);font-size:13px}.text:before{content:'[ '}.text:after{content:' ]'}#shift{background:#090c09;border-bottom:1px solid #87aa62;color:var(--g);font-size:28px;width:144px;margin:10px 0 4px;padding:1px 8px}#shift:invalid{color:salmon}.line{padding:12px 0;border-bottom:1px dotted var(--b)}.line>div{flex:1;min-width:0;overflow-wrap:anywhere}.line small{display:block;color:var(--m);font-size:12px}.line button{padding:5px 9px}#list{border-top:1px solid var(--b);margin:7px 0 16px}#empty{padding:20px 0;border-bottom:1px dotted var(--b);margin:0}.actions{justify-content:flex-end;flex-wrap:wrap;margin-top:12px}#status{overflow-wrap:anywhere;color:var(--g)}.error,#status.error,.line small.error{color:#ff997b}footer{font-size:12px;color:var(--m)}summary{cursor:pointer;margin-top:8px}#count{font-weight:400;color:var(--g)}@media(max-width:680px){main{padding:18px 15px}.grid{grid-template-columns:1fr;gap:12px}.drop{min-height:155px}header{letter-spacing:0;font-size:11px}.actions{gap:8px}.actions button{flex:1;font-size:13px;padding:10px 5px}.line{gap:6px}.line button{padding:5px}pre{font-size:2.55vw}}
-footer{margin-top:24px;padding-top:16px;border-top:1px dotted var(--b)}.line .ready{color:var(--g);border-color:var(--g)}.line button:first-of-type{min-width:72px}select{font:12px monospace;background:#101511;color:var(--g);border:1px solid var(--b);padding:6px;max-width:100%;margin-top:5px}.quick{display:flex;flex-wrap:wrap;gap:6px}.quick button{padding:5px 8px;font-size:12px}.quick button.active{border-color:var(--g);color:var(--g)}#videoCount{font-size:12px;margin:12px 0;color:var(--m);overflow-wrap:anywhere}#videoCount:empty{display:none}.line small.error{color:salmon}.line{flex-wrap:wrap}.line>div{min-width:145px}.drop{padding:22px 10px}.grid section{min-width:0}</style>
+footer{margin-top:24px;padding-top:16px;border-top:1px dotted var(--b)}.line .ready{color:var(--g);border-color:var(--g)}.line button:first-of-type{min-width:72px}select{font:12px monospace;background:#101511;color:var(--g);border:1px solid var(--b);padding:6px;max-width:100%;margin-top:5px}.quick{display:flex;flex-wrap:wrap;gap:6px}.quick button{padding:5px 8px;font-size:12px}.quick button.active{border-color:var(--g);color:var(--g)}#videoCount{font-size:12px;margin:12px 0;color:var(--m);overflow-wrap:anywhere}#videoCount:empty{display:none}.line small.error{color:salmon}.line{flex-wrap:wrap}.line>div{min-width:145px}.drop{padding:22px 10px}.grid section{min-width:0}.sources{display:flex;flex-direction:column;gap:10px;min-width:0}.sources .drop{flex:1;padding:13px 8px;min-height:130px}.sourcebar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12px}.sourcebar button{color:var(--g);border-color:#7da656}.sourcebar label{display:flex;align-items:center;gap:5px;color:var(--m);cursor:pointer}.sourcebar input{accent-color:var(--g)}.sources small{font-size:12px;color:var(--m)}.line b{overflow-wrap:anywhere}</style>
 <main>
-<header><div>~/GYROFIX &nbsp; / &nbsp; v1.3</div><span>[ LOCAL ONLY ]</span></header>
+<header><div>~/GYROFIX &nbsp; / &nbsp; v1.4</div><span>[ LOCAL ONLY ]</span></header>
 <h1 aria-label="GyroFix"><pre aria-hidden="true"> #####   ##   ##  ######    #####   #######  ######   ##   ##
 ##   ##  ##   ##  ##   ##  ##   ##  ##         ##      ## ## 
 ##        ## ##   ##   ##  ##   ##  ##         ##       ###  
@@ -16,16 +16,19 @@ footer{margin-top:24px;padding-top:16px;border-top:1px dotted var(--b)}.line .re
  #####     ##     ##   ##   #####   ##       ######   ##   ##</pre></h1>
 <p>GCSV timestamp editor</p>
 <div class="grid">
-<button class="drop" id="drop"><i aria-hidden="true">    ^    
+<div class="sources"><button class="drop" id="drop"><i aria-hidden="true">    ^    
     |    
 [___|___]</i>Drop GCSV + MOV files<span>Match originals by filename</span><span>[ browse files ]</span></button>
 <input type="file" id="pick" accept=".gcsv,.mov,.mp4" multiple hidden>
+<input type="file" id="directory" webkitdirectory multiple hidden>
+<div class="sourcebar"><button id="browse">[ load folder ]</button><label><input id="detect" type="checkbox" checked>Match video metadata</label></div>
+<small>Load a folder to replace the queue with its GCSV files, including subfolders.</small></div>
 <section><div class="row"><label for="shift" class="tag">01 / DEFAULT SHIFT</label><button class="text" id="reset">reset</button></div><input id="shift" type="number" value="-190" min="-10000" max="10000" step="0.001" required> ms<div class="quick" id="presets"></div><p id="explain"></p></section>
 </div>
 <section><div class="row"><strong id="count"></strong><button class="text" id="clear">clear all</button></div>
 <div id="videoCount"></div><div id="list"></div><div id="status" role="status"></div>
 <div class="actions"><button id="folder" hidden>save to folder</button><button id="save" class="primary">download ZIP ↓</button></div></section>
-<footer><b>In Gyroflow</b> load the corrected file with a 0 ms offset. Leave auto sync off for the first check. Use a separate output folder to avoid filename changes.<details><summary>What changes in the file?</summary><p>Matching original videos set the shift for each log using resolution and frame rate. Only metadata is read. Presets are estimates for Open Gate recordings. Converted videos may report a different mode. Check each row before export. Without a matching video the default applies. It removes samples that would fall before zero and preserves the original sensor values, orientation, header and timestamp scale. It does not measure sync from video or correct gyro bias. Always start with original logs. Processing a corrected file again applies the shift twice.</p><p>ZIP keeps exact filenames. Individual downloads may get a number added by your browser if the name already exists. Folder export skips existing files. Duplicate names in a batch must be exported separately.</p></details></footer>
+<footer><b>In Gyroflow</b> load the corrected file with a 0 ms offset. Leave auto sync off for the first check. Use a separate output folder to avoid filename changes.<details><summary>What changes in the file?</summary><p>Matching original videos set the shift for each log using resolution and frame rate. Only metadata is read. Presets are estimates for Open Gate recordings. Converted videos may report a different mode. Check each row before export. Without a matching video the default applies. It removes samples that would fall before zero and preserves the original sensor values, orientation, header and timestamp scale. It does not measure sync from video or correct gyro bias. Always start with original logs. Processing a corrected file again applies the shift twice.</p><p>ZIP keeps exact filenames. Individual downloads may get a number added by your browser if the name already exists. Folder export skips existing files. Folder imports preserve subfolders in batch exports. Turn off Match video metadata before loading a folder to ignore videos entirely.</p></details></footer>
 </main>
 <script>
 'use strict';
@@ -59,7 +62,8 @@ const modes=[
  {label:'3K 25p',w:2880,h:1920,fps:25,ms:-149},
  {label:'3K 50p',w:2880,h:1920,fps:50,ms:-88}
 ];
-const movies=new Map(),stem=f=>f.name.replace(/\.[^.]+$/,'').toLowerCase();
+const paths=new WeakMap(),pathFor=f=>paths.get(f)||f.name;
+const movies=new Map(),stem=f=>pathFor(f).replace(/\.[^.]+$/,'').toLowerCase();
 async function readMode(file){
  // Read only box headers and video track metadata, skipping the media payload.
  let budget=4096;
@@ -140,7 +144,7 @@ function draw(){
  if(!files.length){const p=document.createElement('p');p.id='empty';p.textContent='> Waiting for .gcsv files...';list.append(p)}
  for(const item of files){
  const row=document.createElement('div'),info=document.createElement('div'),name=document.createElement('b'),sub=document.createElement('small'),save=document.createElement('button'),remove=document.createElement('button');
- row.className='line';name.textContent=item.file.name;info.append(name,sub,selector(item));row.append(info,save,remove);list.append(row);
+ row.className='line';name.textContent=pathFor(item.file);info.append(name,sub,selector(item));row.append(info,save,remove);list.append(row);
  save.textContent=item.result?'save':'run';save.classList.toggle('ready',!!item.result);remove.textContent='×';remove.className='text';remove.setAttribute('aria-label','Remove '+item.file.name);remove.disabled=busy;
  remove.onclick=()=>{files.splice(files.indexOf(item),1);msg('');draw()};
  item.good=false;
@@ -154,8 +158,29 @@ function draw(){
  save.disabled=!item.good||busy;save.onclick=()=>output(item.result?'one':'run',item);
  }
  for(const id of ['save','folder'])$(id).disabled=busy||!ok||ok!==files.length;
- for(const id of ['drop','reset','clear','shift'])$(id).disabled=busy;
+ for(const id of ['drop','browse','detect','reset','clear','shift'])$(id).disabled=busy;
 }
+async function loadFolder(entries){
+ if(busy||!entries.length)return;
+ const logs=[],videos=[];
+ for(const file of entries){
+  const parts=file.webkitRelativePath.split('/').slice(1);
+  if(!parts.length||parts.some(part=>!part||part.startsWith('.')||/[\\:]/.test(part))||parts.at(-1)!==file.name)continue;
+  paths.set(file,parts.join('/'));
+  if(/\.gcsv$/i.test(file.name))logs.push(file);
+  else if($('detect').checked&&/\.(mov|mp4)$/i.test(file.name))videos.push(file);
+ }
+ if(!logs.length){msg('No GCSV files found in this folder.',true);return}
+ const stems=new Set(logs.map(stem));
+ const matches=videos.filter(v=>stems.has(stem(v)));
+ logs.sort((a,b)=>pathFor(a).localeCompare(pathFor(b)));
+ // Each directory scan starts a fresh queue so earlier matches cannot affect the new batch.
+ files.length=0;movies.clear();
+ await add([...matches,...logs]);
+ if(!$('status').textContent)msg('> '+logs.length+' logs loaded. Review shifts, then download ZIP to convert all.');
+}
+$('browse').onclick=()=>$('directory').click();
+$('directory').onchange=e=>{const batch=[...e.target.files];e.target.value='';loadFolder(batch)};
 async function add(batch){
  if(busy||!batch.length)return;busy=true;draw();let skipped=[];
  try{for(const file of batch){
@@ -166,7 +191,7 @@ async function add(batch){
  for(const item of files)if(stem(item.file)===key)delete item.result;
  continue
 }
-if(files.some(x=>x.file.name.toLowerCase()===file.name.toLowerCase())){skipped.push(file.name);continue}
+if(files.some(x=>stem(x.file)===stem(file))){skipped.push(pathFor(file));continue}
  const item={file};files.push(item);msg('Reading '+file.name);
  try{if(!/\.gcsv$/i.test(file.name)||/[\\/:]/.test(file.name))throw Error('Select a .gcsv log with a valid filename');
  const text=await file.text();parse(text,0);
@@ -195,12 +220,14 @@ async function output(mode,one){
  try{
  const dir=mode==='folder'?await window.showDirectoryPicker({mode:'readwrite'}):null,zip=archive();
  for(const item of one?[one]:files){
- const name=item.file.name;msg('Processing '+name);
+ const name=one?item.file.name:pathFor(item.file);msg('Processing '+name);
  const b=item.result||enc.encode(parse(await item.file.text(),item.ms).text);
  if(mode==='run'){item.result=b;msg('> Ready to save '+name);return}
  if(dir){
- try{await dir.getFileHandle(name);skipped.push(name);continue}catch(e){if(e.name!=='NotFoundError')throw e}
- const handle=await dir.getFileHandle(name,{create:true}),writer=await handle.createWritable();await writer.write(b);await writer.close()
+ let target=dir;
+ for(const part of name.split('/').slice(0,-1))target=await target.getDirectoryHandle(part,{create:true});
+ try{await target.getFileHandle(item.file.name);skipped.push(name);continue}catch(e){if(e.name!=='NotFoundError')throw e}
+ const handle=await target.getFileHandle(item.file.name,{create:true}),writer=await handle.createWritable();await writer.write(b);await writer.close()
  }else if(one)download(new Blob([b]),name);else zip.add(name,b);
  done++
  }
@@ -213,4 +240,5 @@ window.ondragover=e=>{e.preventDefault();$('drop').classList.add('active')};wind
 $('clear').onclick=()=>{files.length=0;movies.clear();msg('');draw()};$('shift').oninput=()=>{for(const item of files)delete item.result;msg('');draw()};$('reset').onclick=()=>{$('shift').value=$('shift').defaultValue;$('shift').oninput()};
 $('save').onclick=()=>output('zip');$('folder').hidden=!window.showDirectoryPicker;$('folder').onclick=()=>output('folder');draw();
 </script></html>
+
 
